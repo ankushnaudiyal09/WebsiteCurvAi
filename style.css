@@ -15,8 +15,108 @@ body {
     background-color: var(--bg-base);
     color: #1c1b1b;
     font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: default;
+}
+/* GLOW */
+.cursor-glow {
+
+    position: fixed;
+
+    width: 140px;
+    height: 140px;
+
+    border-radius: 999px;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(59,130,246,.28) 0%,
+            rgba(59,130,246,.16) 35%,
+            rgba(59,130,246,.08) 55%,
+            transparent 75%
+        );
+
+    filter: blur(18px);
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+        transform .08s linear;
+
+    mix-blend-mode: screen;
+
 }
 
+/* PARTICLES */
+.cursor-particles {
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 9998;
+
+}
+
+.cursor-particle {
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(96,165,250,.8);
+
+    box-shadow:
+        0 0 12px rgba(59,130,246,.8);
+
+    animation:
+        particleFade .8s linear forwards;
+
+}
+
+/* PARTICLE ANIMATION */
+@keyframes particleFade {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateY(-12px)
+            scale(.2);
+
+    }
+
+}
+
+/* OPTIONAL HOVER ENHANCE */
+a:hover ~ .cursor-glow,
+button:hover ~ .cursor-glow {
+
+    transform:
+        translate(-50%, -50%)
+        scale(1.4);
+
+}
 .glass-card {
     background: var(--surface-glass);
     backdrop-filter: blur(12px);

@@ -33,6 +33,50 @@ function createParticles() {
 }
 createParticles();
 
+const glow = document.querySelector(".cursor-glow");
+const particlesContainer = document.querySelector(".cursor-particles");
+
+/* GLOW FOLLOW */
+window.addEventListener("mousemove", (e) => {
+
+    glow.style.left = `${e.clientX}px`;
+    glow.style.top = `${e.clientY}px`;
+
+    createParticle(e.clientX, e.clientY);
+
+});
+
+/* PARTICLES */
+function createParticle(x, y) {
+
+    const particle = document.createElement("div");
+
+    particle.classList.add("cursor-particle");
+
+    /* RANDOM OFFSET */
+    const offsetX = (Math.random() - 0.5) * 18;
+    const offsetY = (Math.random() - 0.5) * 18;
+
+    particle.style.left = `${x + offsetX}px`;
+    particle.style.top = `${y + offsetY}px`;
+
+    /* RANDOM SIZE */
+    const size = Math.random() * 3 + 2;
+
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+
+    particlesContainer.appendChild(particle);
+
+    /* REMOVE */
+    setTimeout(() => {
+
+        particle.remove();
+
+    }, 800);
+
+}
+
 
 const cards = document.querySelectorAll(".infra-card");
 
